@@ -1,521 +1,154 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jewelry Store</title>
-
+<title>RoyalGems | Luxury Jewelry Collection</title>
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
-}
-
-body{
-    background:#fffaf3;
-    color:#111827;
-}
-
-.hero{
-    min-height:100vh;
-    background:
-    linear-gradient(rgba(20,10,5,.65),rgba(20,10,5,.78)),
-    url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1600&q=80');
-    background-size:cover;
-    background-position:center;
-    color:#fff;
-}
-
-.navbar{
-    width:90%;
-    max-width:1200px;
-    margin:auto;
-    padding:25px 0;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.logo{
-    font-size:30px;
-    font-weight:800;
-    color:#f5c542;
-}
-
-.navbar ul{
-    display:flex;
-    list-style:none;
-    gap:30px;
-}
-
-.navbar a{
-    color:#fff;
-    text-decoration:none;
-    font-weight:600;
-}
-
-.hero-content{
-    width:90%;
-    max-width:1200px;
-    margin:auto;
-    padding-top:120px;
-}
-
-.hero-content span{
-    display:inline-block;
-    background:rgba(245,197,66,.22);
-    color:#fff7cc;
-    padding:10px 18px;
-    border-radius:30px;
-    margin-bottom:20px;
-}
-
-.hero-content h1{
-    font-size:66px;
-    max-width:780px;
-    line-height:1.1;
-    margin-bottom:20px;
-}
-
-.hero-content p{
-    max-width:650px;
-    font-size:19px;
-    line-height:1.8;
-    color:#f3f4f6;
-    margin-bottom:35px;
-}
-
-.btn{
-    display:inline-block;
-    background:#c99700;
-    color:#fff;
-    padding:15px 35px;
-    border-radius:8px;
-    text-decoration:none;
-    font-weight:700;
-    transition:.3s;
-}
-
-.btn:hover{
-    background:#a17a00;
-    transform:translateY(-3px);
-}
-
-section{
-    padding:90px 8%;
-}
-
-.section-title{
-    text-align:center;
-    margin-bottom:60px;
-}
-
-.section-title h2{
-    font-size:42px;
-    margin-bottom:12px;
-}
-
-.section-title p{
-    color:#64748b;
-}
-
-.categories{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:25px;
-}
-
-.category{
-    background:#fff;
-    padding:35px;
-    border-radius:20px;
-    text-align:center;
-    box-shadow:0 10px 35px rgba(0,0,0,.08);
-    transition:.3s;
-}
-
-.category:hover{
-    transform:translateY(-8px);
-    background:#fff3c4;
-}
-
-.category .icon{
-    font-size:45px;
-    margin-bottom:15px;
-}
-
-.about{
-    background:#fff;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:50px;
-    align-items:center;
-}
-
-.about img{
-    width:100%;
-    border-radius:25px;
-    box-shadow:0 15px 40px rgba(0,0,0,.12);
-}
-
-.about h2{
-    font-size:42px;
-    margin-bottom:20px;
-}
-
-.about p{
-    color:#64748b;
-    line-height:1.8;
-    margin-bottom:20px;
-}
-
-.features{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:15px;
-}
-
-.feature{
-    background:#fff7db;
-    padding:18px;
-    border-radius:15px;
-    border-left:4px solid #c99700;
-}
-
-.products-section{
-    background:#fffaf3;
-}
-
-.products{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:25px;
-}
-
-.product{
-    background:#fff;
-    border-radius:20px;
-    overflow:hidden;
-    box-shadow:0 10px 35px rgba(0,0,0,.08);
-    transition:.3s;
-}
-
-.product:hover{
-    transform:translateY(-8px);
-}
-
-.product img{
-    width:100%;
-    height:270px;
-    object-fit:cover;
-}
-
-.product-content{
-    padding:20px;
-}
-
-.product-content h3{
-    margin-bottom:8px;
-}
-
-.product-content p{
-    color:#64748b;
-    margin-bottom:10px;
-}
-
-.price{
-    font-size:22px;
-    color:#c99700;
-    font-weight:bold;
-}
-
-.offer{
-    background:linear-gradient(135deg,#c99700,#3b2f12);
-    color:#fff;
-    display:grid;
-    grid-template-columns:1.2fr .8fr;
-    gap:40px;
-    align-items:center;
-}
-
-.offer h2{
-    font-size:45px;
-    margin-bottom:15px;
-}
-
-.offer p{
-    line-height:1.8;
-    margin-bottom:25px;
-    color:#fff7cc;
-}
-
-.offer-box{
-    background:#fff;
-    color:#111827;
-    padding:35px;
-    border-radius:20px;
-    text-align:center;
-}
-
-.discount{
-    font-size:55px;
-    font-weight:bold;
-    color:#c99700;
-}
-
-.stats{
-    background:#111827;
-    color:#fff;
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:20px;
-    text-align:center;
-}
-
-.stats h3{
-    color:#f5c542;
-    font-size:45px;
-}
-
-.stats p{
-    color:#cbd5e1;
-}
-
-.cta{
-    text-align:center;
-    background:#fff;
-}
-
-.cta h2{
-    font-size:45px;
-    margin-bottom:15px;
-}
-
-.cta p{
-    color:#64748b;
-    margin-bottom:25px;
-    font-size:18px;
-}
-
-footer{
-    background:#020617;
-    color:#cbd5e1;
-    text-align:center;
-    padding:25px;
-}
-
-@media(max-width:900px){
-    .categories,
-    .about,
-    .features,
-    .products,
-    .offer,
-    .stats{
-        grid-template-columns:1fr;
-    }
-
-    .navbar ul{
-        display:none;
-    }
-
-    .hero-content h1{
-        font-size:42px;
-    }
-
-    section{
-        padding:60px 6%;
-    }
-}
+:root{--gold:#b58a35;--gold2:#d8b76a;--ink:#171411;--cream:#faf7f0;--muted:#746d62;--line:#e8e0d2;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--cream);line-height:1.6}
+.topbar{background:#15120f;color:#eee;text-align:center;padding:8px;font:12px Arial,sans-serif;letter-spacing:1px}
+nav{height:78px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.logo{font-size:25px;letter-spacing:2px;font-weight:700}.logo span{color:var(--gold)}
+nav ul{display:flex;gap:30px;list-style:none}nav a{color:var(--ink);text-decoration:none;font:14px Arial,sans-serif}
+.cart{background:var(--ink);color:#fff;border:0;border-radius:3px;padding:11px 18px;cursor:pointer;font:13px Arial,sans-serif}
+.hero{min-height:590px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding:70px 8%;background:linear-gradient(110deg,#f7f0e2,#fff)}
+.eyebrow{font:12px Arial,sans-serif;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.hero h1{font-size:62px;line-height:1.06;font-weight:500;max-width:650px;margin:13px 0}
+.hero p{color:var(--muted);max-width:560px;font-size:17px}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:13px 24px;text-decoration:none;margin:24px 8px 0 0;font:13px Arial,sans-serif;letter-spacing:.4px}
+.btn.light{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.hero-art{height:455px;background:linear-gradient(145deg,#d6bf8c,#76551d);position:relative;overflow:hidden;box-shadow:0 25px 55px #6c512833}
+.hero-art:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;border:18px solid #f6df96;top:105px;left:calc(50% - 120px);box-shadow:0 0 0 5px #9b742d,0 0 45px #fff4b2}
+.hero-art:after{content:"◆";position:absolute;font-size:105px;color:#fff8d7;top:137px;left:calc(50% - 48px);text-shadow:0 0 25px #fff}
+section{padding:76px 8%}
+.section-title{text-align:center;font-size:39px;font-weight:500}
+.subtitle{text-align:center;color:var(--muted);margin:7px auto 36px;max-width:650px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cat{background:#fff;border:1px solid var(--line);padding:30px 15px;text-align:center;cursor:pointer;transition:.2s}
+.cat:hover{transform:translateY(-4px);box-shadow:0 12px 30px #00000010}
+.cat .icon{font-size:45px;margin-bottom:8px}.cat h3{font-size:20px;font-weight:500}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-img{min-height:370px;background:linear-gradient(145deg,#d9c391,#80622b);display:flex;align-items:center;justify-content:center;font-size:130px}
+.about h2{font-size:41px;font-weight:500;line-height:1.15;margin:8px 0 15px}.about p{color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:25px}.feature{background:#fff;padding:18px;border-left:3px solid var(--gold)}.feature b{display:block;margin-bottom:4px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product{background:#fff;border:1px solid var(--line);overflow:hidden}.product-img{height:245px;display:flex;align-items:center;justify-content:center;font-size:90px;background:linear-gradient(145deg,#f5ecda,#e8d6ad)}
+.product h3{font-size:18px;font-weight:500;margin:15px 17px 3px}.product p{color:var(--muted);font:13px Arial,sans-serif;margin:0 17px}.price{display:block;margin:9px 17px;font:bold 16px Arial,sans-serif;color:var(--gold)}
+.add{margin:2px 17px 18px;width:calc(100% - 34px);padding:10px;background:#fff;border:1px solid var(--ink);cursor:pointer;font:13px Arial,sans-serif}
+.sale{background:var(--ink);color:#fff;text-align:center;padding:72px 20px}.sale h2{font-size:44px;font-weight:500}.sale p{color:#ddd;margin:7px}.sale .btn{background:var(--gold);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;background:#f0e6d2;padding-top:55px;padding-bottom:55px}.stat strong{display:block;font-size:34px;color:var(--gold)}.stat span{font:12px Arial,sans-serif;letter-spacing:1px;color:var(--muted)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:30px}.info{padding:25px}.info h2{font-size:40px;font-weight:500}.info p{color:var(--muted);margin:14px 0}
+form{background:#fff;padding:30px;border:1px solid var(--line)}input,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ddd;font-family:inherit}textarea{height:115px}
+footer{background:#111;color:#ddd;padding:45px 8%;display:flex;justify-content:space-between;gap:20px}footer p{color:#aaa;font:13px Arial,sans-serif}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:50;align-items:center;justify-content:center}.modal-box{background:#fff;width:min(500px,92%);padding:30px;max-height:80vh;overflow:auto}.close{float:right;border:0;background:none;font-size:25px;cursor:pointer}.cart-item{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee}.checkout{margin-top:20px;width:100%;padding:13px;background:var(--ink);color:#fff;border:0;cursor:pointer}
+@media(max-width:800px){nav ul{display:none}.hero{grid-template-columns:1fr}.hero h1{font-size:46px}.hero-art{margin-top:35px;height:330px}.categories,.products,.stats{grid-template-columns:repeat(2,1fr)}.about,.contact{grid-template-columns:1fr}}
+@media(max-width:480px){.categories,.products,.stats,.features{grid-template-columns:1fr}section{padding:55px 5%}nav{padding:0 5%}.hero{padding:55px 5%}}
 </style>
 </head>
-
 <body>
-
-<div class="hero">
-<nav class="navbar">
-<div class="logo">RoyalGemms</div>
-
-<ul>
-<li><a href="#">Home</a></li>
-<li><a href="#">Collections</a></li>
-<li><a href="#">Rings</a></li>
-<li><a href="#">Offers</a></li>
-<li><a href="#">Contact</a></li>
-</ul>
+<div class="topbar">LUXURY JEWELRY • FREE SHIPPING ON ORDERS OVER $100</div>
+<nav>
+  <div class="logo">ROYAL<span>GEMS</span></div>
+  <ul><li><a href="#home">Home</a></li><li><a href="#shop">Shop</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+  <button class="cart" onclick="openCart()">Cart (<span id="count">0</span>)</button>
 </nav>
 
-<div class="hero-content">
-<span>Luxury Jewelry Collection</span>
-<h1>Elegant Jewelry For Every Beautiful Moment</h1>
-<p>
-Discover premium rings, necklaces, earrings, bracelets, bridal jewelry,
-and timeless ornaments crafted with elegance and perfection.
-</p>
-<a href="#" class="btn">Explore Collection</a>
-</div>
-</div>
+<header class="hero" id="home">
+  <div>
+    <div class="eyebrow">Luxury Jewelry Collection</div>
+    <h1>Elegant Jewelry For Every Beautiful Moment</h1>
+    <p>Discover premium rings, necklaces, earrings, bracelets, bridal jewelry, and timeless ornaments crafted with elegance and perfection.</p>
+    <a class="btn" href="#shop">Explore Collection</a>
+    <a class="btn light" href="#about">Our Story</a>
+  </div>
+  <div class="hero-art"></div>
+</header>
 
 <section>
-<div class="section-title">
-<h2>Shop By Category</h2>
-<p>Beautiful jewelry pieces for every style and occasion</p>
-</div>
-
-<div class="categories">
-<div class="category">
-<div class="icon">💍</div>
-<h3>Rings</h3>
-</div>
-
-<div class="category">
-<div class="icon">📿</div>
-<h3>Necklaces</h3>
-</div>
-
-<div class="category">
-<div class="icon">✨</div>
-<h3>Earrings</h3>
-</div>
-
-<div class="category">
-<div class="icon">👑</div>
-<h3>Bridal Sets</h3>
-</div>
-</div>
+  <h2 class="section-title">Shop By Category</h2>
+  <p class="subtitle">Beautiful jewelry pieces for every style and occasion</p>
+  <div class="categories">
+    <div class="cat" onclick="filterProducts('Rings')"><div class="icon">💍</div><h3>Rings</h3></div>
+    <div class="cat" onclick="filterProducts('Necklaces')"><div class="icon">📿</div><h3>Necklaces</h3></div>
+    <div class="cat" onclick="filterProducts('Earrings')"><div class="icon">✨</div><h3>Earrings</h3></div>
+    <div class="cat" onclick="filterProducts('Bridal')"><div class="icon">👑</div><h3>Bridal Sets</h3></div>
+  </div>
 </section>
 
-<section class="about">
-<div>
-<img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=80" alt="Jewelry Store">
-</div>
-
-<div>
-<h2>Crafted With Beauty, Purity & Precision</h2>
-<p>
-RoyalGems offers beautifully designed jewelry made for weddings,
-celebrations, gifting, and everyday elegance.
-</p>
-<p>
-From classic gold designs to modern diamond-inspired pieces, our collection
-adds sparkle to every special moment.
-</p>
-
-<div class="features">
-<div class="feature">
-<h4>✔ Premium Designs</h4>
-<p>Elegant styles for modern and traditional looks.</p>
-</div>
-
-<div class="feature">
-<h4>✔ Fine Craftsmanship</h4>
-<p>Beautiful finishing with attention to detail.</p>
-</div>
-
-<div class="feature">
-<h4>✔ Bridal Collection</h4>
-<p>Exclusive jewelry sets for weddings and events.</p>
-</div>
-
-<div class="feature">
-<h4>✔ Trusted Quality</h4>
-<p>Reliable products with beautiful presentation.</p>
-</div>
-</div>
-</div>
+<section id="about">
+  <div class="about">
+    <div class="about-img">💎</div>
+    <div>
+      <div class="eyebrow">Crafted With Beauty, Purity & Precision</div>
+      <h2>Jewelry made for life's most beautiful moments.</h2>
+      <p>RoyalGems offers beautifully designed jewelry made for weddings, celebrations, gifting, and everyday elegance.</p>
+      <p style="margin-top:12px">From classic gold designs to modern diamond-inspired pieces, our collection adds sparkle to every special moment.</p>
+      <div class="features">
+        <div class="feature"><b>Premium Designs</b><span>Elegant styles for modern and traditional looks.</span></div>
+        <div class="feature"><b>Fine Craftsmanship</b><span>Beautiful finishing with attention to detail.</span></div>
+        <div class="feature"><b>Bridal Collection</b><span>Exclusive jewelry sets for weddings and events.</span></div>
+        <div class="feature"><b>Trusted Quality</b><span>Reliable products with beautiful presentation.</span></div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="products-section">
-<div class="section-title">
-<h2>Best Selling Jewelry</h2>
-<p>Most loved pieces from our premium collection</p>
-</div>
-
-<div class="products">
-<div class="product">
-<img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=700&q=80" alt="Gold Ring">
-<div class="product-content">
-<h3>Elegant Gold Ring</h3>
-<p>Classic ring for daily and occasion wear.</p>
-<div class="price">₹4,999</div>
-</div>
-</div>
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80" alt="Necklace">
-<div class="product-content">
-<h3>Designer Necklace</h3>
-<p>Beautiful necklace for festive styling.</p>
-<div class="price">₹12,999</div>
-</div>
-</div>
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80" alt="Earrings">
-<div class="product-content">
-<h3>Diamond Look Earrings</h3>
-<p>Elegant shine for every outfit.</p>
-<div class="price">₹3,499</div>
-</div>
-</div>
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80" alt="Bracelet">
-<div class="product-content">
-<h3>Luxury Bracelet</h3>
-<p>Stylish bracelet with premium finish.</p>
-<div class="price">₹5,999</div>
-</div>
-</div>
-</div>
+<section id="shop">
+  <h2 class="section-title">Best Selling Jewelry</h2>
+  <p class="subtitle">Most loved pieces from our premium collection</p>
+  <div class="products" id="products"></div>
 </section>
 
-<section class="offer">
-<div>
-<h2>Exclusive Jewelry Sale</h2>
-<p>
-Shop rings, necklaces, earrings, bracelets, and bridal sets with special festive offers.
-</p>
-<a href="#" class="btn">Shop Offers</a>
+<div class="sale">
+  <div class="eyebrow" style="color:#d8b76a">Exclusive Jewelry Sale</div>
+  <h2>Limited Time Offer — 20% OFF</h2>
+  <p>On selected jewelry collections</p>
+  <a class="btn" href="#shop">Shop Offers</a>
 </div>
-
-<div class="offer-box">
-<h3>Limited Time Offer</h3>
-<div class="discount">20% OFF</div>
-<p>On selected jewelry collections</p>
-</div>
-</section>
 
 <section class="stats">
-<div>
-<h3>25K+</h3>
-<p>Happy Customers</p>
-</div>
-
-<div>
-<h3>1000+</h3>
-<p>Jewelry Designs</p>
-</div>
-
-<div>
-<h3>4.9</h3>
-<p>Customer Rating</p>
-</div>
-
-<div>
-<h3>15+</h3>
-<p>Years Experience</p>
-</div>
+  <div class="stat"><strong>25K+</strong><span>HAPPY CUSTOMERS</span></div>
+  <div class="stat"><strong>1000+</strong><span>JEWELRY DESIGNS</span></div>
+  <div class="stat"><strong>4.9</strong><span>CUSTOMER RATING</span></div>
+  <div class="stat"><strong>15+</strong><span>YEARS EXPERIENCE</span></div>
 </section>
 
-<section class="cta">
-<h2>Find Your Perfect Jewelry Piece</h2>
-<p>Explore elegant jewelry designed to make every moment shine.</p>
-<a href="#" class="btn">Start Shopping</a>
+<section id="contact">
+  <div class="contact">
+    <div class="info"><div class="eyebrow">Get In Touch</div><h2>Find Your Perfect Jewelry Piece</h2><p>Explore elegant jewelry designed to make every moment shine.</p><p>📍 New Delhi, India</p><p>📞 +1 987 654 3210</p><p>✉️ hello@royalgems.com</p></div>
+    <form onsubmit="sendMessage(event)"><input required placeholder="Your name"><input required type="email" placeholder="Email address"><textarea required placeholder="How can we help?"></textarea><button class="btn" type="submit">Send Message</button></form>
+  </div>
 </section>
 
-<footer>
-© 2026 Royal Jewelry Gemms Shop. All Rights Reserved.
-</footer>
+<footer><div><div class="logo">ROYAL<span>GEMS</span></div><p>Luxury jewelry for every beautiful moment.</p></div><p>© 2026 RoyalGems. All Rights Reserved.</p></footer>
 
+<div class="modal" id="cartModal" onclick="if(event.target===this)closeCart()"><div class="modal-box"><button class="close" onclick="closeCart()">×</button><h2>Your Cart</h2><div id="cartItems"></div><h3 style="margin-top:20px">Total: $<span id="total">0</span></h3><button class="checkout" onclick="checkout()">Proceed to Checkout</button></div></div>
 
-</body></html>
+<script>
+const products=[
+{name:"Elegant Gold Ring",cat:"Rings",price:59,icon:"💍"},
+{name:"Royal Halo Ring",cat:"Rings",price:129,icon:"💍"},
+{name:"Designer Necklace",cat:"Necklaces",price:159,icon:"📿"},
+{name:"Celeste Gold Necklace",cat:"Necklaces",price:199,icon:"📿"},
+{name:"Diamond Look Earrings",cat:"Earrings",price:49,icon:"✨"},
+{name:"Classic Pearl Earrings",cat:"Earrings",price:89,icon:"✨"},
+{name:"Luxury Bracelet",cat:"Bracelets",price:79,icon:"🔗"},
+{name:"Bridal Royal Set",cat:"Bridal",price:249,icon:"👑"}];
+let cart=[];
+function money(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function render(list=products){document.getElementById("products").innerHTML=list.map(p=>`<div class="product"><div class="product-img">${p.icon}</div><h3>${p.name}</h3><p>${p.cat}</p><span class="price">$${money(p.price)}</span><button class="add" onclick="addToCart(${products.indexOf(p)})">Add to Cart</button></div>`).join("")}
+function filterProducts(cat){render(products.filter(p=>p.cat===cat));document.getElementById("shop").scrollIntoView({behavior:"smooth"})}
+function addToCart(i){cart.push(products[i]);updateCart();openCart()}
+function updateCart(){document.getElementById("count").textContent=cart.length;document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>`<div class="cart-item"><span>${p.name}</span><b>$${money(p.price)} <button onclick="removeItem(${i})" style="border:0;background:none;cursor:pointer">×</button></b></div>`).join(""):"<p style='margin-top:20px'>Your cart is empty.</p>";document.getElementById("total").textContent=money(cart.reduce((s,p)=>s+p.price,0))}
+function removeItem(i){cart.splice(i,1);updateCart()}
+function openCart(){document.getElementById("cartModal").style.display="flex";updateCart()}
+function closeCart(){document.getElementById("cartModal").style.display="none"}
+function checkout(){if(!cart.length)return alert("Your cart is empty.");alert("Thank you! This demo checkout is ready to connect to your payment gateway.")}
+function sendMessage(e){e.preventDefault();alert("Thank you! Your message has been received.");e.target.reset()}
+render();
+</script>
+</body>
+</html>
